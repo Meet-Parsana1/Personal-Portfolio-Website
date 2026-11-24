@@ -1,30 +1,30 @@
 {
-      "name": "personal-portfolio-website",
-      "version": "1.0.0",
-      "description": "Personal Portfolio Website of Meet Parsana",
-      "main": "index.html",
-      "scripts": {
-            "start": "node server.js",
-            "serve": "node server.js"
-      },
-      "repository": {
-            "type": "git",
-            "url": "git+https://github.com/Meet-Parsana1/Personal-Portfolio-Website.git"
-      },
-      "keywords": [
-            "portfolio",
-            "personal-website",
-            "meet-parsana",
-            "developer-portfolio",
-            "frontend",
-            "threejs",
-            "gsap"
-      ],
-      "author": "Meet Parsana <meetparsana0a@gmail.com> (https://github.com/Meet-Parsana1)",
-      "license": "MIT",
-      "bugs": {
-            "url": "https://github.com/Meet-Parsana1/Personal-Portfolio-Website/issues"
-      },
-      "homepage": "https://github.com/Meet-Parsana1/Personal-Portfolio-Website#readme",
-      "dependencies": {}
+	"name": "personal-portfolio-website",
+	"version": "1.0.0",
+	"description": "Personal Portfolio Website of Meet Parsana",
+	"main": "index.html",
+	"scripts": {
+		"start": "node server.js",
+		"serve": "node server.js"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Meet-Parsana1/Personal-Portfolio-Website.git"
+	},
+	"keywords": [
+		"portfolio",
+		"personal-website",
+		"meet-parsana",
+		"developer-portfolio",
+		"frontend",
+		"threejs",
+		"gsap"
+	],
+	"author": "Meet Parsana <meetparsana0a@gmail.com> (https://github.com/Meet-Parsana1)",
+	"license": "MIT",
+	"bugs": {
+		"url": "https://github.com/Meet-Parsana1/Personal-Portfolio-Website/issues"
+	},
+	"homepage": "https://github.com/Meet-Parsana1/Personal-Portfolio-Website#readme",
+	"dependencies": {}
 }
