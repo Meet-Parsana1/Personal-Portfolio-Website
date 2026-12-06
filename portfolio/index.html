@@ -78,24 +78,20 @@
 		<!-- Scroll Progress Bar -->
 		<div class="scroll-progress-bar" id="scrollProgressBar"></div>
 
-		<!-- ── Floating Navbar ── -->
-		<nav class="site-nav" id="siteNav">
+		<!-- ── Floating Pill Navbar (Scroll-Triggered) ── -->
+		<nav class="site-nav" id="siteNav" aria-label="Primary Navigation">
 			<div class="nav-pill">
-				<div class="glass-filter" aria-hidden="true"></div>
-				<div class="glass-overlay" aria-hidden="true"></div>
-				<div class="glass-specular" aria-hidden="true"></div>
 				<span
 					class="nav-indicator"
 					id="navIndicator"
+					aria-hidden="true"
 				></span>
 				<a
 					href="#home"
 					class="nav-link active"
 					data-section="home"
 				>
-					<i
-						class="fa-solid fa-house nav-icon"
-					></i>
+					<i class="fa-solid fa-house nav-icon" aria-hidden="true"></i>
 					<span class="nav-label">Home</span>
 				</a>
 				<a
@@ -103,9 +99,7 @@
 					class="nav-link"
 					data-section="about"
 				>
-					<i
-						class="fa-solid fa-user nav-icon"
-					></i>
+					<i class="fa-solid fa-user nav-icon" aria-hidden="true"></i>
 					<span class="nav-label">About</span>
 				</a>
 				<a
@@ -113,21 +107,15 @@
 					class="nav-link"
 					data-section="experience"
 				>
-					<i
-						class="fa-solid fa-briefcase nav-icon"
-					></i>
-					<span class="nav-label"
-						>Experience</span
-					>
+					<i class="fa-solid fa-briefcase nav-icon" aria-hidden="true"></i>
+					<span class="nav-label">Experience</span>
 				</a>
 				<a
 					href="#projects"
 					class="nav-link"
 					data-section="projects"
 				>
-					<i
-						class="fa-solid fa-code nav-icon"
-					></i>
+					<i class="fa-solid fa-code nav-icon" aria-hidden="true"></i>
 					<span class="nav-label">Projects</span>
 				</a>
 				<a
@@ -135,9 +123,7 @@
 					class="nav-link"
 					data-section="skills"
 				>
-					<i
-						class="fa-solid fa-layer-group nav-icon"
-					></i>
+					<i class="fa-solid fa-layer-group nav-icon" aria-hidden="true"></i>
 					<span class="nav-label">Skills</span>
 				</a>
 				<a
@@ -145,9 +131,7 @@
 					class="nav-link"
 					data-section="certifications"
 				>
-					<i
-						class="fa-solid fa-award nav-icon"
-					></i>
+					<i class="fa-solid fa-award nav-icon" aria-hidden="true"></i>
 					<span class="nav-label">Certs</span>
 				</a>
 				<a
@@ -155,9 +139,7 @@
 					class="nav-link"
 					data-section="profiles"
 				>
-					<i
-						class="fa-solid fa-globe nav-icon"
-					></i>
+					<i class="fa-solid fa-globe nav-icon" aria-hidden="true"></i>
 					<span class="nav-label">Profiles</span>
 				</a>
 				<a
@@ -165,21 +147,11 @@
 					class="nav-link"
 					data-section="contact"
 				>
-					<i
-						class="fa-solid fa-envelope nav-icon"
-					></i>
+					<i class="fa-solid fa-envelope nav-icon" aria-hidden="true"></i>
 					<span class="nav-label">Contact</span>
 				</a>
 			</div>
 		</nav>
-		<!-- SVG Filter for Liquid Glass Refraction -->
-		<svg style="position: absolute; width: 0; height: 0; pointer-events: none; overflow: hidden;" aria-hidden="true">
-			<filter id="lg-dist" x="0%" y="0%" width="100%" height="100%">
-				<feTurbulence type="fractalNoise" baseFrequency="0.008 0.008" numOctaves="2" seed="92" result="noise" />
-				<feGaussianBlur in="noise" stdDeviation="2" result="blurred" />
-				<feDisplacementMap in="SourceGraphic" in2="blurred" scale="70" xChannelSelector="R" yChannelSelector="G" />
-			</filter>
-		</svg>
 
 		<button
 			class="theme-toggle"
@@ -404,6 +376,57 @@
 					<div class="timeline-number">01</div>
 					<div class="timeline-content">
 						<div class="project-tag">
+							Infotact Solutions
+						</div>
+						<img
+							src="portfolio_assests/Infotact_Icon.png"
+							alt="Infotact Solutions Logo"
+							class="company-logo"
+							loading="lazy"
+							decoding="async"
+						/>
+						<h3>Data Analyst Intern</h3>
+						<p
+							style="
+								text-align: left;
+								padding: 10px 0;
+							"
+						>
+							&bull; Collaborating with
+							analytics and project
+							teams to collect, clean,
+							and analyze data from
+							various sources.<br /><br />
+							&bull; Performing
+							exploratory data
+							analysis using Python,
+							R, SQL, and Excel to
+							uncover patterns and
+							trends.<br /><br />
+							&bull; Developing
+							interactive dashboards
+							and reports using Power
+							BI, Tableau, and Google
+							Data Studio.<br /><br />
+							&bull; Identifying key
+							metrics, automating
+							reporting workflows, and
+							generating actionable
+							insights while ensuring
+							data integrity and
+							compliance.
+						</p>
+					</div>
+					<div class="timeline-date">
+						NOV 2026 &ndash; PRESENT
+					</div>
+					<div class="timeline-dot"></div>
+				</div>
+
+				<div class="timeline-item right">
+					<div class="timeline-number">02</div>
+					<div class="timeline-content">
+						<div class="project-tag">
 							CodeNeuraX Tech
 							Community
 						</div>
@@ -477,12 +500,34 @@
 						>
 					</div>
 					<figure class="project-preview">
-						<img
-							src="portfolio_assests/finance-intelligence-preview.png"
-							alt="Finance Intelligence dashboard interface"
-							loading="lazy"
-							decoding="async"
-						/>
+						<div class="project-browser-bar">
+							<div class="browser-dots" aria-hidden="true">
+								<span class="dot dot-red"></span>
+								<span class="dot dot-yellow"></span>
+								<span class="dot dot-green"></span>
+							</div>
+							<div class="browser-url">
+								https://finance-intelligence-xi.vercel.app/
+							</div>
+						</div>
+						<div class="project-preview-media">
+							<img
+								src="portfolio_assests/finance-intelligence-preview.png"
+								alt="Finance Intelligence dashboard interface"
+								loading="lazy"
+								decoding="async"
+							/>
+							<a
+								href="https://finance-intelligence-xi.vercel.app/"
+								target="_blank"
+								rel="noopener noreferrer"
+								class="project-preview-cta"
+								aria-label="View Live Finance Intelligence Project"
+							>
+								<span>VIEW LIVE PROJECT</span>
+								<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+							</a>
+						</div>
 					</figure>
 					<div class="project-card-content">
 						<h3>
@@ -578,12 +623,34 @@
 						>
 					</div>
 					<figure class="project-preview">
-						<img
-							src="portfolio_assests/canteeniq-preview.png"
-							alt="CanteenIQ feedback analytics dashboard interface"
-							loading="lazy"
-							decoding="async"
-						/>
+						<div class="project-browser-bar">
+							<div class="browser-dots" aria-hidden="true">
+								<span class="dot dot-red"></span>
+								<span class="dot dot-yellow"></span>
+								<span class="dot dot-green"></span>
+							</div>
+							<div class="browser-url">
+								https://canteen-feedback-management-system.vercel.app/
+							</div>
+						</div>
+						<div class="project-preview-media">
+							<img
+								src="portfolio_assests/canteeniq-preview.png"
+								alt="CanteenIQ feedback analytics dashboard interface"
+								loading="lazy"
+								decoding="async"
+							/>
+							<a
+								href="https://canteen-feedback-management-system.vercel.app/"
+								target="_blank"
+								rel="noopener noreferrer"
+								class="project-preview-cta"
+								aria-label="View Live CanteenIQ Project"
+							>
+								<span>VIEW LIVE PROJECT</span>
+								<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+							</a>
+						</div>
 					</figure>
 					<div class="project-card-content">
 						<h3>
@@ -869,6 +936,21 @@
 					<i class="devicon-vercel-original"></i>
 					<span>Vercel</span>
 				</div>
+				<div class="skill-card" data-category="tools">
+					<svg
+						class="skill-svg-icon"
+						viewBox="0 0 24 24"
+						role="img"
+						aria-label="Render"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<path
+							d="M18.263.007c-3.121-.147-5.744 2.109-6.192 5.082-.018.138-.045.272-.067.405-.696 3.703-3.936 6.507-7.827 6.507-1.388 0-2.691-.356-3.825-.979a.2024.2024 0 0 0-.302.178V24H12v-8.999c0-1.656 1.338-3 2.987-3h2.988c3.382 0 6.103-2.817 5.97-6.244-.12-3.084-2.61-5.603-5.682-5.75"
+							fill="currentColor"
+						/>
+					</svg>
+					<span>Render</span>
+				</div>
 			</div>
 		</section>
 
@@ -1122,6 +1204,25 @@
 					<div class="profile-info">
 						<h3>LeetCode</h3>
 						<p>Compete</p>
+					</div>
+				</a>
+
+				<a
+					href="https://www.hackerrank.com/profile/meetparsana0a"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="profile-card"
+					aria-label="HackerRank Profile"
+				>
+					<div class="profile-icon">
+						<i
+							class="fa-brands fa-hackerrank"
+							style="color: #2ec866"
+						></i>
+					</div>
+					<div class="profile-info">
+						<h3>HackerRank</h3>
+						<p>Solve</p>
 					</div>
 				</a>
 
@@ -1579,7 +1680,7 @@
 			class="resume-modal"
 			role="dialog"
 			aria-modal="true"
-			aria-labelledby="resumeTitle"
+			aria-label="Resume Preview"
 		>
 			<div
 				class="resume-modal-backdrop"
@@ -1587,50 +1688,16 @@
 				aria-hidden="true"
 			></div>
 			<div class="resume-modal-content">
-				<!-- ── Top bar ── -->
-				<div class="rmc-topbar">
-					<div class="rmc-title-group">
-						<div
-							class="rmc-doc-icon"
-							aria-hidden="true"
-						>
-							<i
-								class="fa-solid fa-file-lines"
-							></i>
-						</div>
-						<span
-							id="resumeTitle"
-							class="rmc-title"
-							>MEETZ RESUME</span
-						>
-					</div>
-					<div class="rmc-actions">
-						<a
-							href="https://drive.google.com/uc?export=download&id=1_PfKnBV1cgL6dgDmlLO8pPPGM1DqDdPF"
-							class="rmc-btn rmc-btn--primary"
-							aria-label="Download resume as PDF"
-						>
-							<i
-								class="fa-solid fa-download"
-								aria-hidden="true"
-							></i>
-							<span
-								>Download
-								PDF</span
-							>
-						</a>
-						<button
-							class="rmc-close-btn"
-							id="closeResumeBtn"
-							aria-label="Close resume"
-						>
-							<i
-								class="fa-solid fa-xmark"
-								aria-hidden="true"
-							></i>
-						</button>
-					</div>
-				</div>
+				<button
+					class="rmc-close-btn"
+					id="closeResumeBtn"
+					aria-label="Close resume"
+				>
+					<i
+						class="fa-solid fa-xmark"
+						aria-hidden="true"
+					></i>
+				</button>
 
 				<!-- ── Viewer area ── -->
 				<div class="rmc-viewer">
@@ -1647,31 +1714,12 @@
 						</div>
 						<span>Loading resume…</span>
 					</div>
-					<!-- Pop-out / View Full button underneath close button -->
-					<a
-						href="https://drive.google.com/file/d/1_PfKnBV1cgL6dgDmlLO8pPPGM1DqDdPF/view?usp=sharing"
-						target="_blank"
-						rel="noopener noreferrer"
-						class="rmc-gdrive-btn"
-						id="resumePopoutBtn"
-						title="Open full view in new tab"
-						aria-label="Open resume in new tab"
-					>
-						<i
-							class="fa-solid fa-arrow-up-right-from-square"
-							aria-hidden="true"
-						></i>
-						<span class="rmc-gdrive-tooltip"
-							>Pop-out</span
-						>
-					</a>
 					<iframe
 						id="resumeIframe"
-						data-src="https://drive.google.com/file/d/1_PfKnBV1cgL6dgDmlLO8pPPGM1DqDdPF/preview"
+						data-src="portfolio_assests/Meet's%20Resume.pdf"
 						width="100%"
 						height="100%"
 						title="Meet Parsana Resume"
-						allow="autoplay"
 						style="
 							border: none;
 							opacity: 0;
@@ -1681,32 +1729,33 @@
 					></iframe>
 				</div>
 
-				<!-- ── Bottom status bar ── -->
+				<!-- ── Bottom action pills ── -->
 				<div class="rmc-footer">
-					<span class="rmc-footer-hint">
+					<a
+						href="portfolio_assests/Meet's%20Resume.pdf"
+						download="Meet_Parsana_Resume.pdf"
+						class="rmc-pill-btn"
+						aria-label="Download resume as PDF"
+					>
 						<i
-							class="fa-solid fa-circle-info"
+							class="fa-solid fa-download"
 							aria-hidden="true"
 						></i>
-						Scroll inside the preview to
-						read all pages
-					</span>
-					<div class="rmc-footer-badges">
-						<span class="rmc-badge"
-							><i
-								class="fa-solid fa-lock"
-								aria-hidden="true"
-							></i>
-							Secured</span
-						>
-						<span class="rmc-badge"
-							><i
-								class="fa-regular fa-file-pdf"
-								aria-hidden="true"
-							></i>
-							PDF</span
-						>
-					</div>
+						<span>Download PDF</span>
+					</a>
+					<a
+						href="https://drive.google.com/file/d/1_PfKnBV1cgL6dgDmlLO8pPPGM1DqDdPF/view?usp=sharing"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="rmc-pill-btn"
+						aria-label="Open resume in new tab"
+					>
+						<i
+							class="fa-solid fa-arrow-up-right-from-square"
+							aria-hidden="true"
+						></i>
+						<span>Open in New Tab</span>
+					</a>
 				</div>
 			</div>
 		</div>

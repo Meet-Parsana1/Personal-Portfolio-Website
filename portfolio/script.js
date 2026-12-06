@@ -954,13 +954,14 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 
 // ══════════════════════════════════════════
-//  FLOATING NAVBAR — Active Section Tracking
+//  FLOATING NAVBAR — Scroll-Triggered & Active Tracking
 // ══════════════════════════════════════════
 (function () {
 	const nav = document.getElementById("siteNav");
 	const indicator = document.getElementById("navIndicator");
+	const pill = nav?.querySelector(".nav-pill");
 	const navLinks = document.querySelectorAll(".nav-link[data-section]");
-	if (!nav || !indicator || !navLinks.length) return;
+	if (!nav || !indicator || !pill || !navLinks.length) return;
 
 	const sectionIds = Array.from(navLinks).map(
 		(link) => link.dataset.section,
@@ -972,15 +973,13 @@ document.addEventListener("DOMContentLoaded", () => {
 	let currentActive = "home";
 	let navShown = false;
 
-	// ── Position the sliding indicator ──
+	// ── Position the sliding pill indicator ──
 	function updateIndicator(activeLink) {
 		if (!activeLink) return;
-		const pill = nav.querySelector(".nav-pill");
-		if (!pill) return;
-
 		const pillRect = pill.getBoundingClientRect();
-		const linkRect = activeLink.getBoundingClientRect();
+		if (pillRect.width === 0) return;
 
+		const linkRect = activeLink.getBoundingClientRect();
 		const left = linkRect.left - pillRect.left;
 		const width = linkRect.width;
 
@@ -1032,10 +1031,8 @@ document.addEventListener("DOMContentLoaded", () => {
 		if (scrollY > heroHeight * 0.5 && !navShown) {
 			nav.classList.add("nav-visible");
 			navShown = true;
-			// Initial indicator position
 			requestAnimationFrame(() => {
-				const activeLink =
-					nav.querySelector(".nav-link.active");
+				const activeLink = nav.querySelector(".nav-link.active");
 				updateIndicator(activeLink);
 			});
 		} else if (scrollY <= heroHeight * 0.3 && navShown) {
@@ -1044,9 +1041,8 @@ document.addEventListener("DOMContentLoaded", () => {
 		}
 	}
 
-	window.addEventListener("scroll", checkNavVisibility, {
-		passive: true,
-	});
+	window.addEventListener("scroll", checkNavVisibility, { passive: true });
+	checkNavVisibility();
 
 	// ── Update indicator on resize & orientation change (debounced) ──
 	let resizeTimer;
@@ -1056,8 +1052,7 @@ document.addEventListener("DOMContentLoaded", () => {
 			heroHeight = heroSection
 				? heroSection.offsetHeight
 				: window.innerHeight;
-			const activeLink =
-				nav.querySelector(".nav-link.active");
+			const activeLink = nav.querySelector(".nav-link.active");
 			updateIndicator(activeLink);
 		}, 100);
 	}
@@ -1065,6 +1060,12 @@ document.addEventListener("DOMContentLoaded", () => {
 	window.addEventListener("orientationchange", handleResize, {
 		passive: true,
 	});
+	if (window.ResizeObserver) {
+		new ResizeObserver(() => {
+			const activeLink = nav.querySelector(".nav-link.active");
+			updateIndicator(activeLink);
+		}).observe(pill);
+	}
 
 	// ── Smooth scroll on nav link click ──
 	navLinks.forEach((link) => {
@@ -1077,7 +1078,4 @@ document.addEventListener("DOMContentLoaded", () => {
 			}
 		});
 	});
-
-	// Initial check
-	checkNavVisibility();
 })();
